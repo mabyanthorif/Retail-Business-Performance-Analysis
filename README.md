@@ -18,7 +18,6 @@ The workflow is divided into several stages based on the `query_retail_sales.sql
 
 ### 1. Data Exploration & Extraction (SQL)
 * **Basic EDA:** Inspected the first 10 rows of the `customers`, `orders`, and `products` tables using `SELECT TOP 10` to understand the column structures. I also confirmed that the dataset from Kaggle is already clean and ready to use (no missing values or duplicates).
-* **Cleaning Number Formats:** Used the `CAST(... AS DECIMAL(18,2))` function when calculating total revenue to keep the numbers clean (limiting it to 2 decimal places).
 * **Basic Analysis:** Utilized `GROUP BY` and `COUNT` to summarize total orders by city, payment method, and customer age.
 * **Finding VIP Customers:** Combined multiple tables using **Multiple JOINs** to find the Top 5 customers with the highest total spending.
 
