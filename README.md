@@ -1,72 +1,78 @@
 # Retail Business Performance Analysis (SQL Server & Power BI)
 
-An end-to-end retail analytics project simulating real-world business reporting from relational data extraction and validation in SQL Server (T-SQL) to Star Schema modeling, custom DAX calculations, and interactive dashboarding in Power BI.
+An end-to-end retail analytics project simulating real-world business reporting—from relational data extraction and validation in SQL Server (T-SQL) to Star Schema modeling, custom DAX calculations, and interactive dashboarding in Power BI.
 
 ## Executive Summary
-- **Total Revenue:** `$1.64M`
-- **Total Orders:** `4,000`
-- **Unique Customers:** `1,200`
-- **Top Categories:** Home (`$473,002.14`) & Sports (`$403,963.89`)
-- **Top Markets by Volume:** Sheffield (`555` orders) & Birmingham (`554` orders)
+- **Total Revenue:** $1.64M
+- **Total Orders:** 4,000
+- **Unique Customers:** 1,200
+- **Top Categories:** Home ($473,002.14) and Sports ($403,963.89)
+- **Cities with the Most Orders:** Sheffield (555) and Birmingham (554)
 
 ## Business Objectives
-1. Track overall sales performance and revenue contribution across product categories and cities.
-2. Identify high-value (VIP) customers to support targeted retention initiatives.
-3. Evaluate customer payment channel distribution to ensure frictionless checkout operations.
-4. Provide management with an interactive executive overview alongside a granular transaction lookup view.
+1. Analyze sales performance across product categories and cities.
+2. Identify high-spending customers for potential retention programs.
+3. Understand customer preferences across payment methods.
+4. Build an interactive dashboard to monitor business performance and view transaction details.
 
 ## Tools & Data Source
-- **Database:** Microsoft SQL Server (T-SQL) — data exploration, validation, aggregation, and multi-table JOINs.
-- **BI & Visualization:** Microsoft Power BI — relational data modeling, DAX measures, and interactive reporting.
-- **Dataset:** [Kaggle — Public Retail SQL Dataset](https://www.kaggle.com/datasets/nudratabbas/sql-practice-dataset-1-easy-queries) *(simulated public dataset used for proof-of-concept analysis).*
+- **Database:** Microsoft SQL Server (T-SQL) for data exploration, validation, aggregation, and JOIN operations.
+- **Visualization:** Microsoft Power BI for data modeling, DAX calculations, and dashboard development.
+- **Dataset:** [Kaggle – Public Retail SQL Dataset](https://www.kaggle.com/datasets/nudratabbas/sql-practice-dataset-1-easy-queries). A public dataset used for this analysis project.
 
 ## Repository Structure
 
-    ├── query_retail_sales.sql    # T-SQL scripts for EDA, validation & aggregations
-    ├── Dashboard_Performa_Bisnis_Retail.pbix                    # Interactive Power BI report
-    ├── Overview Page.jpeg        # Overview Page screenshot
-    ├── Details Page.jpeg         # Details Page screenshot
+    ├── query_retail_sales.sql
+    ├── Dashboard_Performa_Bisnis_Retail.pbix
+    ├── Overview Page.jpeg
+    ├── Details Page.jpeg
     └── README.md
 
-## Technical Workflow
+## Project Workflow
 
-### 1. Data Exploration, Validation & SQL Extraction
-- **Schema & Quality Checks:** Inspected `customers`, `orders`, and `products` tables using `SELECT TOP 10` and verified that the dataset contains no missing values or duplicate records.
-- **Descriptive Aggregations:** Used `GROUP BY` and `COUNT` queries to summarize order volume across cities, payment methods, and customer age groups.
-- **Multi-Table Analysis:** Combined transaction and master tables using **Multiple JOINs** to calculate customer-level spending and isolate the Top 5 VIP customers.
+### 1. Data Exploration and SQL Analysis
+- **Data Inspection:** Reviewed the `customers`, `orders`, and `products` tables using `SELECT TOP 10`. Checked for missing values and duplicate records.
+- **Data Aggregation:** Used `GROUP BY` and `COUNT` to analyze orders by city, payment method, and customer age group.
+- **Customer Analysis:** Joined transaction and master tables to calculate customer spending and identify the Top 5 highest-spending customers.
 
-### 2. Data Modeling & DAX (Power BI)
-- **Relational Modeling:** Connected the fact table (`orders`) with dimension tables (`customers` and `products`) using **One-to-Many** relationships to enable clean cross-filtering.
-- **Custom DAX Measures:** Authored explicit DAX measures for core KPIs including *Total Revenue*, *Total Orders*, *Total Customers*, and *Total Quantity*.
+### 2. Data Modeling and DAX
+- **Data Modeling:** Connected the `orders` table with `customers` and `products` using One-to-Many relationships.
+- **DAX Measures:** Created measures for key metrics, including Total Revenue, Total Orders, Total Customers, and Total Quantity.
 
-### 3. Interactive Dashboard Design
-Designed with a **Dark Mode** executive theme across two pages:
-- **Overview Page:** High-level KPI cards, category revenue breakdown, city-level volume, and dynamic slicers for rapid filtering.
+### 3. Power BI Dashboard
+The dashboard uses a dark theme and consists of two pages:
 
-  ![Dashboard Overview](./Overview%20Page.jpeg)
+#### Overview Page
+Displays the main business metrics, revenue by product category, order volume by city, and slicers for interactive filtering.
 
-- **Details Page:** Granular tabular grid enabling stakeholders to inspect and filter individual transaction records.
+![Overview Page](./Overview%20Page.jpeg)
 
-  ![Dashboard Details](./Details%20Page.jpeg)
+#### Details Page
+Provides a transaction-level table where users can view and filter individual order records.
 
-## Key Insights & Business Recommendations
+![Details Page](./Details%20Page.jpeg)
 
-1. **Category Revenue Concentration (2.27x Gap)**
-   - **Finding:** **Home** (`$473,002.14`) and **Sports** (`$403,963.89`) drive the highest revenue, while **Electronics** trails at `$208,470.02` (a `$264,532.12` gap behind Home).
-   - **Recommendation:** Audit the Electronics assortment (pricing, SKU availability, and margin structure) and test targeted cross-selling promotions aimed at existing Home and Sports shoppers to lift category share.
+## Key Insights & Recommendations
 
-2. **Regional Demand Hubs**
-   - **Finding:** **Sheffield** (`555` orders) and **Birmingham** (`554` orders) record the highest transaction volumes.
-   - **Recommendation:** Prioritize inventory allocation and localized marketing in Sheffield and Birmingham. In future iterations, pair order volume with regional revenue and *Average Order Value (AOV)* to distinguish high-volume markets from high-value markets.
+1. **Revenue by Product Category**
+   - **Finding:** Home generates the highest revenue at $473,002.14, followed by Sports at $403,963.89. Electronics records the lowest revenue among the three, at $208,470.02.
+   - **Recommendation:** Review the Electronics product range, pricing, and stock availability. Cross-selling promotions could also be tested with customers purchasing Home and Sports products.
 
-3. **Balanced Omnichannel Payment Preferences**
-   - **Finding:** Order share is nearly equal across **Cash** (`1,362` orders | `34.1%`), **Card** (`1,345` orders | `33.6%`), and **Online** (`1,293` orders | `32.3%`).
-   - **Recommendation:** Maintain full omnichannel checkout support since no single channel dominates. If cash handling creates higher reconciliation overhead, run low-friction digital payment incentives to shift volume gradually toward Card/Online.
+2. **Orders by City**
+   - **Finding:** Sheffield and Birmingham have the highest order volumes, with 555 and 554 orders respectively.
+   - **Recommendation:** Consider these cities when planning inventory and local promotions. Revenue and Average Order Value (AOV) should also be reviewed to get a better picture of each city's sales performance.
 
-4. **High-Value Customer Retention**
-   - **Finding:** Customer `C0299` (Birmingham) is the top spender with `$5,124.21` in cumulative checkout value.
-   - **Recommendation:** Introduce a VIP loyalty tier (early access, free shipping, or personalized bundles) targeting the Top 5 spenders, and expand to **RFM segmentation** to prevent silent churn among high-value accounts.
+3. **Payment Method Distribution**
+   - **Finding:** Order distribution across payment methods is relatively balanced:
+     - Cash: 1,362 orders (34.1%)
+     - Card: 1,345 orders (33.6%)
+     - Online: 1,293 orders (32.3%)
+   - **Recommendation:** Continue supporting all three payment methods. Digital payment promotions can also be tested to see whether customers are willing to use Card or Online payments more often.
+
+4. **High-Spending Customers**
+   - **Finding:** Customer C0299 from Birmingham has the highest cumulative spending, totaling $5,124.21.
+   - **Recommendation:** Consider loyalty benefits or personalized offers for the highest-spending customers. Further analysis using RFM segmentation could help identify other valuable customers.
 
 ## Contact
-Open to **Data Analyst** / **Reporting & Operations Analyst** opportunities and technical feedback.
+Open to opportunities in Data Analyst and Reporting & Operations Analyst roles.
 - **LinkedIn:** [linkedin.com/in/mabyanthorif](https://www.linkedin.com/in/mabyanthorif/)
