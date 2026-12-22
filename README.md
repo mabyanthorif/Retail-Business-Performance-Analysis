@@ -67,11 +67,6 @@ Designed with a **Dark Mode** executive theme across two pages:
    - **Finding:** Customer `C0299` (Birmingham) is the top spender with `$5,124.21` in cumulative checkout value.
    - **Recommendation:** Introduce a VIP loyalty tier (early access, free shipping, or personalized bundles) targeting the Top 5 spenders, and expand to **RFM segmentation** to prevent silent churn among high-value accounts.
 
-## Next Steps (Planned Enhancements)
-- Add a Power BI **Model View (ERD)** screenshot and separate DAX documentation file (`dax_measures.md`).
-- Add a dedicated `Date` dimension table for Month-over-Month (MoM) / Year-over-Year (YoY) growth comparisons and time-series forecasting.
-- Expand customer analytics into RFM segmentation and cohort retention analysis.
-
 ## Contact
 Open to **Data Analyst** / **Reporting & Operations Analyst** opportunities and technical feedback.
 - **LinkedIn:** [linkedin.com/in/mabyanthorif](https://www.linkedin.com/in/mabyanthorif/)
