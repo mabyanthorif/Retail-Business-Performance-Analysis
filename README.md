@@ -1,6 +1,6 @@
 # Retail Business Performance Analysis (SQL Server & Power BI)
 
-An end-to-end retail analytics project simulating real-world business reporting—from relational data extraction and validation in SQL Server (T-SQL) to Star Schema modeling, custom DAX calculations, and interactive dashboarding in Power BI.
+An end-to-end retail analytics project simulating real-world business reporting from relational data extraction and validation in SQL Server (T-SQL) to Star Schema modeling, custom DAX calculations, and interactive dashboarding in Power BI.
 
 ## Executive Summary
 - **Total Revenue:** `$1.64M`
