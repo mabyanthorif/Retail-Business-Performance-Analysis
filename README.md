@@ -3,9 +3,9 @@
 An end-to-end retail analytics project simulating real-world business reporting—from relational data extraction and validation in SQL Server (T-SQL) to Star Schema modeling, custom DAX calculations, and interactive dashboarding in Power BI.
 
 ## Executive Summary
-* **Total Revenue:** `$1.64M` *(verify exact value from `.pbix`)*
+* **Total Revenue:** `$1.64M`
 * **Total Orders:** `4,000`
-* **Unique Customers:** `1,200` *(verify exact value from `.pbix`)*
+* **Unique Customers:** `1,200`
 * **Top Categories:** Home (`$473,002.14`) & Sports (`$403,963.89`)
 * **Top Markets by Volume:** Sheffield (`555` orders) & Birmingham (`554` orders)
 
