@@ -1,26 +1,26 @@
 # Retail Business Performance Analysis (SQL Server & Power BI)
 
-This simulation project analyzes retail sales data using SQL Server and Power BI. The process encompasses data exploration, data validation, SQL querying, data modeling, DAX calculations, and dashboard development.
+Proyek simulasi ini menganalisis data penjualan ritel menggunakan SQL Server dan Power BI. Prosesnya mencakup *data exploration*, validasi data, penulisan query SQL, *data modeling*, kalkulasi DAX, dan pengembangan *dashboard*.
 
-## Executive Summary
+## Ringkasan Eksekutif
 - **Total Revenue:** $1.64M
 - **Total Orders:** 4,000
 - **Unique Customers:** 1,200
-- **Top Categories:** Home ($473,002.14) and Sports ($403,963.89)
-- **Cities with the Most Orders:** Sheffield (555) and Birmingham (554)
+- **Kategori Teratas:** Home ($473,002.14) dan Sports ($403,963.89)
+- **Kota dengan Pesanan Terbanyak:** Sheffield (555) dan Birmingham (554)
 
-## Business Objectives
-1. Analyze sales performance across product categories and cities.
-2. Identify high-spending customers for potential retention programs.
-3. Understand customer preferences across payment methods.
-4. Build an interactive dashboard to monitor business performance and view transaction details.
+## Tujuan Bisnis
+1. Menganalisis performa penjualan berdasarkan kategori produk dan kota.
+2. Mengidentifikasi pelanggan dengan total belanja tertinggi untuk potensi program retensi.
+3. Memahami preferensi pelanggan terhadap metode pembayaran.
+4. Membangun *dashboard* interaktif untuk memantau performa bisnis dan melihat detail transaksi.
 
-## Tools & Data Source
-- **Database:** Microsoft SQL Server (T-SQL) for data exploration, validation, aggregation, and JOIN operations.
-- **Visualization:** Microsoft Power BI for data modeling, DAX calculations, and dashboard development.
-- **Dataset:** [Kaggle – Public Retail SQL Dataset](https://www.kaggle.com/datasets/nudratabbas/sql-practice-dataset-1-easy-queries). A public dataset used for this analysis project.
+## Tools & Sumber Data
+- **Database:** Microsoft SQL Server (T-SQL) untuk eksplorasi data, validasi, agregasi, dan operasi JOIN.
+- **Visualisasi:** Microsoft Power BI untuk *data modeling*, kalkulasi DAX, dan pengembangan *dashboard*.
+- **Dataset:** [Kaggle – Public Retail SQL Dataset](https://www.kaggle.com/datasets/nudratabbas/sql-practice-dataset-1-easy-queries). Dataset publik yang digunakan untuk proyek analisis ini.
 
-## Repository Structure
+## Struktur Repositori
 
     ├── query_retail_sales.sql
     ├── Dashboard_Performa_Bisnis_Retail.pbix
@@ -28,51 +28,51 @@ This simulation project analyzes retail sales data using SQL Server and Power BI
     ├── Details Page.jpeg
     └── README.md
 
-## Project Workflow
+## Alur Kerja Proyek
 
-### 1. Data Exploration and SQL Analysis
-- **Data Inspection:** Reviewed the `customers`, `orders`, and `products` tables using `SELECT TOP 10`. Checked for missing values and duplicate records.
-- **Data Aggregation:** Used `GROUP BY` and `COUNT` to analyze orders by city, payment method, and customer age group.
-- **Customer Analysis:** Joined transaction and master tables to calculate customer spending and identify the Top 5 highest-spending customers.
+### 1. Eksplorasi Data dan Analisis SQL
+- **Inspeksi Data:** Meninjau tabel `customers`, `orders`, dan `products` menggunakan `SELECT TOP 10`. Memeriksa keberadaan *missing values* dan data duplikat.
+- **Agregasi Data:** Menggunakan `GROUP BY` dan `COUNT` untuk menganalisis pesanan berdasarkan kota, metode pembayaran, dan kelompok usia pelanggan.
+- **Analisis Pelanggan:** Menggabungkan tabel transaksi dan tabel master untuk menghitung total belanja pelanggan dan mengidentifikasi 5 pelanggan dengan pengeluaran tertinggi.
 
-### 2. Data Modeling and DAX
-- **Data Modeling:** Connected the `orders` table with `customers` and `products` using One-to-Many relationships.
-- **DAX Measures:** Created measures for key metrics, including Total Revenue, Total Orders, Total Customers, and Total Quantity.
+### 2. Pemodelan Data dan DAX
+- **Pemodelan Data:** Menghubungkan tabel `orders` dengan `customers` dan `products` menggunakan relasi *One-to-Many*.
+- **DAX Measures:** Membuat *measures* untuk metrik utama, termasuk *Total Revenue*, *Total Orders*, *Total Customers*, dan *Total Quantity*.
 
-### 3. Power BI Dashboard
-The dashboard uses a dark theme and consists of two pages:
+### 3. Dashboard Power BI
+*Dashboard* ini menggunakan tema gelap (*dark theme*) dan terdiri dari dua halaman:
 
 #### Overview Page
-Displays the main business metrics, revenue by product category, order volume by city, and slicers for interactive filtering.
+Menampilkan metrik bisnis utama, pendapatan berdasarkan kategori produk, volume pesanan berdasarkan kota, dan *slicer* untuk filter interaktif.
 
 ![Overview Page](./Overview%20Page.jpeg)
 
 #### Details Page
-Provides a transaction-level table where users can view and filter individual order records.
+Menyediakan tabel di level transaksi tempat pengguna dapat melihat dan memfilter catatan setiap pesanan secara individu.
 
 ![Details Page](./Details%20Page.jpeg)
 
-## Key Insights & Recommendations
+## Insight Utama & Rekomendasi
 
-1. **Revenue by Product Category**
-   - **Finding:** Home generates the highest revenue at $473,002.14, followed by Sports at $403,963.89. Electronics records the lowest revenue among the three, at $208,470.02.
-   - **Recommendation:** Review the Electronics product range, pricing, and stock availability. Cross-selling promotions could also be tested with customers purchasing Home and Sports products.
+1. **Pendapatan berdasarkan Kategori Produk**
+   - **Temuan:** Home menghasilkan pendapatan tertinggi sebesar $473,002.14, diikuti oleh Sports sebesar $403,963.89. Electronics mencatatkan pendapatan terendah di antara ketiganya, yaitu $208,470.02.
+   - **Rekomendasi:** Tinjau kembali lini produk, penetapan harga, dan ketersediaan stok pada kategori Electronics. Promosi *cross-selling* juga dapat diuji coba kepada pelanggan yang membeli produk Home dan Sports.
 
-2. **Orders by City**
-   - **Finding:** Sheffield and Birmingham have the highest order volumes, with 555 and 554 orders respectively.
-   - **Recommendation:** Consider these cities when planning inventory and local promotions. Revenue and Average Order Value (AOV) should also be reviewed to get a better picture of each city's sales performance.
+2. **Pesanan berdasarkan Kota**
+   - **Temuan:** Sheffield dan Birmingham memiliki volume pesanan tertinggi, masing-masing sebanyak 555 dan 554 pesanan.
+   - **Rekomendasi:** Pertimbangkan kedua kota ini saat merencanakan inventaris dan promosi lokal. Pendapatan dan *Average Order Value (AOV)* juga perlu ditinjau untuk mendapatkan gambaran performa penjualan yang lebih baik di tiap kota.
 
-3. **Payment Method Distribution**
-   - **Finding:** Order distribution across payment methods is relatively balanced:
-     - Cash: 1,362 orders (34.1%)
-     - Card: 1,345 orders (33.6%)
-     - Online: 1,293 orders (32.3%)
-   - **Recommendation:** Continue supporting all three payment methods. Digital payment promotions can also be tested to see whether customers are willing to use Card or Online payments more often.
+3. **Distribusi Metode Pembayaran**
+   - **Temuan:** Distribusi pesanan di berbagai metode pembayaran relatif seimbang:
+     - Cash: 1,362 pesanan (34.1%)
+     - Card: 1,345 pesanan (33.6%)
+     - Online: 1,293 pesanan (32.3%)
+   - **Rekomendasi:** Pertahankan dukungan untuk ketiga metode pembayaran tersebut. Promosi pembayaran digital juga dapat diuji coba untuk melihat apakah pelanggan bersedia lebih sering menggunakan pembayaran Card atau Online.
 
-4. **High-Spending Customers**
-   - **Finding:** Customer C0299 from Birmingham has the highest cumulative spending, totaling $5,124.21.
-   - **Recommendation:** Consider loyalty benefits or personalized offers for the highest-spending customers. Further analysis using RFM segmentation could help identify other valuable customers.
+4. **Pelanggan dengan Belanja Tertinggi**
+   - **Temuan:** Pelanggan C0299 dari Birmingham memiliki total belanja kumulatif tertinggi, yaitu sebesar $5,124.21.
+   - **Rekomendasi:** Pertimbangkan manfaat loyalitas atau penawaran yang dipersonalisasi bagi pelanggan dengan pengeluaran tertinggi. Analisis lanjutan menggunakan *RFM segmentation* dapat membantu mengidentifikasi pelanggan bernilai tinggi lainnya.
 
-## Contact
-Open to opportunities in Data Analyst and Reporting & Operations Analyst roles.
+## Kontak
+Terbuka untuk peluang di posisi Data Analyst serta Reporting & Operations Analyst.
 - **LinkedIn:** [linkedin.com/in/mabyanthorif](https://www.linkedin.com/in/mabyanthorif/)
